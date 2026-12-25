@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "openapi-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@ivotoby/openapi-mcp-server",
+        "--verbose",
+        "false",
+        "--tools",
+        "dynamic"
+      ],
+      "env": {
+        "API_BASE_URL": "http://localhost:8000",
+        "OPENAPI_SPEC_PATH": "http://localhost:8000/docs-json"
+      }
+    }
+  }
+}
