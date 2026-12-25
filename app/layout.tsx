@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { FC, ReactElement } from "react";
+import "@/shared/styles/index.css";
 
 const metadata: Metadata = {
   title: "Shoofer Rides Task",
