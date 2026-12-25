@@ -1,6 +1,7 @@
 "use client";
 
 import type { FC, ReactElement } from "react";
+import { Suspense } from "react";
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import cn from "clsx";
@@ -24,7 +25,7 @@ const PAYMENT_IMAGE_SRC = {
   cash: "/images/rides/cash.webp",
 } as const;
 
-const RideDetailsPage: FC = (): ReactElement => {
+const RideDetailsContent: FC = (): ReactElement => {
   const params = useParams<{ id: string }>();
   const rideId = params?.id ?? "";
 
@@ -65,17 +66,7 @@ const RideDetailsPage: FC = (): ReactElement => {
 
       <section className="flex-1 px-5 py-5 flex flex-col gap-4">
         {isLoading ? (
-          <div className="flex flex-col gap-4" aria-busy="true" aria-label="در حال بارگذاری جزئیات سفر">
-            <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 flex items-center gap-4">
-              <Skeleton className="w-24 h-16 shrink-0 rounded-xl" />
-              <div className="flex-1 flex flex-col gap-2">
-                <Skeleton className="h-5 w-1/2 rounded" />
-                <Skeleton className="h-4 w-1/3 rounded" />
-              </div>
-            </div>
-            <Skeleton className="h-36 w-full rounded-2xl" />
-            <Skeleton className="h-40 w-full rounded-2xl" />
-          </div>
+          <RideDetailsSkeleton />
         ) : isNotFound ? (
           <div className="bg-white rounded-2xl border border-neutral-200/80 my-4">
             <EmptyState
@@ -228,6 +219,62 @@ const RideDetailsPage: FC = (): ReactElement => {
         )}
       </section>
     </main>
+  );
+};
+
+const RideDetailsSkeleton: FC = (): ReactElement => {
+  return (
+    <div className="flex flex-col gap-4" aria-busy="true" aria-label="در حال بارگذاری جزئیات سفر">
+      <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 flex items-center gap-4">
+        <Skeleton className="w-28 h-20 shrink-0 rounded-xl" />
+        <div className="flex-1 flex flex-col gap-2">
+          <Skeleton className="h-5 w-1/2 rounded" />
+          <Skeleton className="h-4 w-1/3 rounded" />
+        </div>
+      </div>
+      <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 flex flex-col gap-4">
+        <Skeleton className="h-4 w-20 rounded" />
+        <div className="flex flex-col gap-4">
+          <Skeleton className="h-9 w-3/4 rounded" />
+          <Skeleton className="h-9 w-2/3 rounded" />
+        </div>
+      </div>
+      <div className="bg-white rounded-2xl border border-neutral-200/80 p-5 flex flex-col gap-4">
+        <Skeleton className="h-7 w-full rounded" />
+        <Skeleton className="h-5 w-full rounded" />
+        <Skeleton className="h-5 w-2/3 rounded" />
+      </div>
+    </div>
+  );
+};
+
+const RideDetailsPage: FC = (): ReactElement => {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-dvh w-full max-w-[640px] mx-auto bg-[#F6F6F6] flex flex-col shadow-sm">
+          <header className="sticky top-0 z-20 bg-white border-b border-neutral-200/80 px-5 py-4 flex items-center gap-3">
+            <Link
+              href="/rides"
+              variant="text"
+              color="neutral"
+              size="sm"
+              compact
+              aria-label="بازگشت به فهرست سفرها"
+              leftIcon="arrow-right"
+            />
+            <Typography as="h1" variant="heading-3" color="primary">
+              جزئیات سفر
+            </Typography>
+          </header>
+          <section className="flex-1 px-5 py-5 flex flex-col gap-4">
+            <RideDetailsSkeleton />
+          </section>
+        </main>
+      }
+    >
+      <RideDetailsContent />
+    </Suspense>
   );
 };
 
