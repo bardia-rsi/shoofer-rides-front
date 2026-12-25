@@ -4,7 +4,7 @@ import type { Dispatch, FC, ReactElement, SetStateAction } from "react";
 import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import BottomSheet from "@/shared/components/ui/BottomSheet";
 import Button from "@/shared/components/ui/Button";
@@ -86,6 +86,7 @@ const RideRequestSheet: FC<RideRequestSheetProps> = ({
   setIsOpen,
 }): ReactElement => {
   const { addToast } = useToast();
+  const queryClient = useQueryClient();
 
   // Client-side Idempotency-Key lifecycle
   const idempotencyRef = useRef<{ key: string; fingerprint: string } | null>(null);
@@ -126,6 +127,8 @@ const RideRequestSheet: FC<RideRequestSheetProps> = ({
     onSuccess: (response) => {
       // Definitive success: clear key so the next ride gets a fresh UUID
       idempotencyRef.current = null;
+
+      void queryClient.invalidateQueries({ queryKey: ["rides"] });
 
       addToast({
         variant: "success",
