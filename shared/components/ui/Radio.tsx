@@ -6,6 +6,7 @@ import { get, useFormContext } from "react-hook-form";
 import { AnimatePresence, motion } from "framer-motion";
 import cn from "clsx";
 import Label from "@/shared/components/ui/Label";
+import Image from "@/shared/components/ui/Image";
 import Typography from "@/shared/components/ui/Typography";
 
 interface RadioOption {
@@ -13,6 +14,9 @@ interface RadioOption {
   label: ReactNode;
   description?: string;
   disabled?: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
+  imageClassName?: string;
 }
 
 interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "defaultValue" | "type" | "value"> {
@@ -149,6 +153,16 @@ const Radio: FC<RadioProps> = ({
                     onChange={changeHandler}
                     className="sr-only"
                   />
+                  {
+                    option.imageSrc && (
+                      <Image
+                        src={option.imageSrc}
+                        alt={option.imageAlt ?? (typeof option.label === "string" ? option.label : "")}
+                        wrapperClassName={cn("w-16 h-9 mb-1.5 shrink-0", option.imageClassName)}
+                        imageClassName="object-contain"
+                      />
+                    )
+                  }
                   {
                     typeof option.label === "string"
                       ? (
