@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
+  Banknote,
   Car,
   Check,
   CheckCheck,
@@ -34,6 +35,7 @@ type IconNames =
   | "arrow-down"
   | "arrow-left"
   | "arrow-right"
+  | "banknote"
   | "car"
   | "caret-double-left"
   | "caret-double-right"
@@ -81,6 +83,7 @@ const iconMap: Record<IconNames, ComponentType<SVGAttributes<SVGElement>>> = {
   "arrow-down": ArrowDown,
   "arrow-left": ArrowLeft,
   "arrow-right": ArrowRight,
+  banknote: Banknote,
   car: Car,
   "caret-double-left": ChevronsLeft,
   "caret-double-right": ChevronsRight,
