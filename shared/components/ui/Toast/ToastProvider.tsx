@@ -38,7 +38,7 @@ const ToastProvider: FC<ToastProviderProps> = ({
       { children }
       <aside
         aria-label="Notifications"
-        className="fixed top-4 inset-x-0 z-50 flex flex-col items-center gap-y-2 pointer-events-none px-4"
+        className="fixed top-4 inset-x-0 z-60 flex flex-col items-center gap-y-2 pointer-events-none px-4"
       >
         <AnimatePresence mode="popLayout">
           {
