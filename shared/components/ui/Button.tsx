@@ -190,22 +190,22 @@ const variantStyles: Record<ButtonVariant, Record<ButtonColor, ButtonVariantStyl
   },
   link: {
     primary: {
-      className: "text-black underline-offset-4 hover:underline disabled:text-neutral-400",
+      className: "text-black border-b border-transparent hover:border-black pb-0.5 rounded-none disabled:text-neutral-400 disabled:hover:border-transparent",
       iconColor: "primary",
       spinnerColor: "primary",
     },
     blue: {
-      className: "text-[#276EF1] underline-offset-4 hover:underline disabled:text-neutral-400",
+      className: "text-[#276EF1] border-b border-transparent hover:border-[#276EF1] pb-0.5 rounded-none disabled:text-neutral-400 disabled:hover:border-transparent",
       iconColor: "current",
       spinnerColor: "current",
     },
     neutral: {
-      className: "text-neutral-700 underline-offset-4 hover:underline disabled:text-neutral-400",
+      className: "text-neutral-700 border-b border-transparent hover:border-neutral-700 pb-0.5 rounded-none disabled:text-neutral-400 disabled:hover:border-transparent",
       iconColor: "current",
       spinnerColor: "current",
     },
     danger: {
-      className: "text-[#E11900] underline-offset-4 hover:underline disabled:text-neutral-400",
+      className: "text-[#E11900] border-b border-transparent hover:border-[#E11900] pb-0.5 rounded-none disabled:text-neutral-400 disabled:hover:border-transparent",
       iconColor: "current",
       spinnerColor: "current",
     },
@@ -275,7 +275,7 @@ const Button: FC<ButtonProps> = ({
       {...props}
     >
       {activeLoading ? (
-        <Spinner size={spinnerSize} color={variantStyle.spinnerColor} />
+        <Spinner size={spinnerSize} color="current" />
       ) : (
         leftIcon && (
           <Icon
@@ -310,6 +310,6 @@ export type {
   GetButtonClassNameOptions,
 };
 
-export { getButtonClassName };
+export { getButtonClassName, sizeStyles, variantStyles };
 
 export default Button;
